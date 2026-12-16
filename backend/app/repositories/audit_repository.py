@@ -1,5 +1,6 @@
 from uuid import UUID
 
+from sqlmodel import select
 from sqlmodel.ext.asyncio.session import AsyncSession
 
 from app.core.actor import Actor
@@ -27,3 +28,10 @@ class AuditRepository:
                 changes=changes,
             )
         )
+
+    async def list(self, limit: int, before: int | None = None) -> list[AuditEntry]:
+        """Latest first. `before` is the id of the last entry already read."""
+        statement = select(AuditEntry).where(AuditEntry.organization_id == self.organization_id)
+        if before is not None:
+            statement = statement.where(AuditEntry.id < before)
+        return list(await self.session.exec(statement.order_by(AuditEntry.id.desc()).limit(limit)))

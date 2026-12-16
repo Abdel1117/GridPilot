@@ -66,6 +66,21 @@ async def rename(self, actor, site_id, name):
 
 An interface needs several implementations: clients will have some (Modbus, OCPP, MQTT, energy prices). A repository only has its SQL version, so it has no interface.
 
+## Who may do what
+
+A person can belong to several organisations, with one role in each. The role is read from the database at every request, so a change applies at once.
+
+| | Administrator | Operator | Reader |
+|---|---|---|---|
+| Read the sites | ✓ | ✓ | ✓ |
+| Change a site | ✓ | ✓ | |
+| Add or delete a site | ✓ | | |
+| Read the audit log | ✓ | | |
+
+Someone who isn't a member gets a 404, as if the organisation didn't exist. Whoever signs up is the administrator of the organisation they create.
+
+The access token lasts 15 minutes and travels in the `Authorization` header. The refresh token lasts 7 days, in a cookie JavaScript can't read. Logging out ends every session of the account.
+
 ## Tests
 
 ```bash
@@ -85,3 +100,9 @@ uv run alembic upgrade head
 ```
 
 Read the generated file before running it.
+
+## Before production
+
+- Confirm email addresses: today, anyone can sign up with someone else's.
+- Password reset, and invitations to an organisation. Both need to send emails.
+- Limit the attempts on `/api/auth/login` and `/api/auth/register`.

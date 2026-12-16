@@ -17,6 +17,6 @@ class Site(SQLModel, table=True):
     organization_id: UUID = Field(foreign_key="organizations.id", ondelete="CASCADE", index=True)
     name: str = Field(max_length=200)
     address: str | None = Field(default=None, max_length=300)
-    assets: list[Asset] = Field(sa_type=ARRAY(sa.String(32)))
+    assets: list[Asset] = Field(sa_type=ARRAY(enum_column(Asset)))
     annual_spend: SpendRange | None = Field(default=None, sa_type=enum_column(SpendRange))
     created_at: datetime = Field(default_factory=utcnow, sa_type=sa.DateTime(timezone=True))
