@@ -1,6 +1,6 @@
 # GridPilot — Next.js
 
-Landing page, sign-up and cookie banner, FR / EN. Next.js 14 (App Router) + TypeScript, `next-intl` for translations, `motion` for animations, Nocturne design tokens.
+Landing page, sign-up and cookie banner, FR / EN. Next.js 16 (App Router), React 19 + TypeScript, `next-intl` for translations, `motion` for animations, Nocturne design tokens.
 
 ## Getting started
 
@@ -34,7 +34,7 @@ i18n/                         routing (fr, en), request config, navigation helpe
 messages/                     fr.json · en.json — all copy lives here
 lib/                          format.ts (€, %, t per locale) · savings.ts (calculator model) · consent.ts (cookie choice)
 styles/nocturne.css           Design-system tokens and component classes
-middleware.ts                 Language detection and redirects
+proxy.ts                      Language detection and redirects
 ```
 
 ## Translations
@@ -56,7 +56,7 @@ middleware.ts                 Language detection and redirects
 
 - Images: add files to `public/images/` and `public/logos/`, then pass `src` to `ImageSlot` (arrays `IMAGES` in `UseCases.tsx`, `LOGOS` in `SourceBand.tsx`, hero image in `Hero.tsx`).
 - Figures: the customer results (−18 %, 62 t, 41 t) and the calculator rates (`lib/savings.ts`) are placeholders. Replace them with real pilot data. The 5-year chart assumes +8 %/yr.
-- Sign-up: connect `SignupWizard` → your API (`TODO` in `next()`).
+- Sign-up: connect `SignupWizard` → your API (`TODO` in `submit()`).
 - Cookies: before loading analytics, call `readConsent()` from `lib/consent.ts` and listen for the `gp:consent` event. Don't read `localStorage` directly: a choice expires after 6 months.
 - "Talk to us" / "Book a demo" CTAs: set the real destinations (`FinalCta.tsx`, `Hero.tsx`).
 - Legal pages (privacy, terms) linked from the footer and the cookie banner.

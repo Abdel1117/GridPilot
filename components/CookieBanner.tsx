@@ -2,30 +2,31 @@
 
 import { AnimatePresence, motion } from 'motion/react';
 import { useTranslations } from 'next-intl';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { CONSENT_OPEN_EVENT, readConsent, saveConsent, type Consent } from '@/lib/consent';
 
 const NONE: Consent = { essential: true, analytics: false, marketing: false };
 const ALL: Consent = { essential: true, analytics: true, marketing: true };
 const CATS = ['essential', 'analytics', 'marketing'] as const;
+const neverChanges = () => () => {};
 
 /** Asks for consent on the first visit, once the choice has expired, or when the footer link is used. See `lib/consent.ts`. */
 export default function CookieBanner() {
+  // The saved choice only exists in the browser: render nothing on the server.
+  const inBrowser = useSyncExternalStore(neverChanges, () => true, () => false);
+  return inBrowser ? <Banner /> : null;
+}
+
+function Banner() {
   const t = useTranslations('cookies');
-  const [ready, setReady] = useState(false);
-  const [decided, setDecided] = useState(true);
+  const [decided, setDecided] = useState(() => readConsent() !== null);
   const [view, setView] = useState<'simple' | 'prefs'>('simple');
-  const [prefs, setPrefs] = useState<Consent>(NONE);
+  const [prefs, setPrefs] = useState<Consent>(() => readConsent() ?? NONE);
   const [toast, setToast] = useState('');
   const dialog = useRef<HTMLDivElement>(null);
   const [reopened, setReopened] = useState(0);
 
   useEffect(() => {
-    const saved = readConsent();
-    if (saved) setPrefs(saved);
-    setDecided(!!saved);
-    setReady(true);
-
     const reopen = () => {
       setPrefs(readConsent() ?? NONE);
       setView('prefs');
@@ -54,8 +55,6 @@ export default function CookieBanner() {
     setToast(msg);
     saveConsent(p);
   };
-
-  if (!ready) return null;
 
   return (
     <>
