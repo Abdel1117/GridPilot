@@ -1,0 +1,284 @@
+{
+  "meta": {
+    "title": "GridPilot — Pilotez votre énergie, réduisez coût et carbone",
+    "description": "GridPilot lit vos compteurs, prévoit la consommation et oriente bâtiments, batteries et bornes de recharge vers les heures les moins chères et les moins carbonées.",
+    "signupTitle": "GridPilot — Créer votre compte"
+  },
+  "nav": {
+    "platform": "Plateforme",
+    "impact": "Impact",
+    "savings": "Économies",
+    "results": "Résultats",
+    "faq": "FAQ",
+    "trial": "Essai gratuit",
+    "language": "Langue"
+  },
+  "hero": {
+    "tag": "Électricité des entreprises dans l’UE : 0,184 €/kWh en moyenne · Eurostat, S2 2025",
+    "title": "Pilotez votre énergie. Réduisez le coût et le carbone.",
+    "lead": "GridPilot lit vos compteurs, prévoit la consommation et oriente bâtiments, batteries et bornes de recharge vers les heures les moins chères et les moins carbonées — pour écrêter les pics avant qu’ils n’arrivent sur la facture.",
+    "trial": "Essai gratuit",
+    "demo": "Réserver une démo →",
+    "statPeak": "de consommation de pointe, dès le premier mois",
+    "statCo2": "de CO₂ évitées par site et par an",
+    "statOnboard": "pour connecter votre premier site",
+    "image": "Éoliennes ou champ solaire au crépuscule — un fond sombre s’intègre mieux",
+    "liveKicker": "Réseau à 71 % renouvelable en ce moment",
+    "liveTitle": "Fenêtre de recharge décalée à 02:00",
+    "liveBody": "−310 € · −0,4 t CO₂"
+  },
+  "sources": {
+    "label": "Lit et pilote",
+    "items": ["Solaire PV", "PPA éolien", "Stockage", "Bornes VE", "Bâtiments", "Compteurs"]
+  },
+  "ticker": { "label": "Déjà en pilote chez", "logo": "Logo client" },
+  "flow": {
+    "kicker": "Coût et carbone, une seule décision",
+    "title": "L’heure la moins chère est souvent la moins carbonée",
+    "lead": "Les prix baissent quand le vent et le soleil abondent. Décaler la consommation dans ces créneaux réduit la facture et les émissions d’un seul geste — GridPilot optimise les deux et rend compte des deux.",
+    "sources": [
+      { "name": "Solaire et éolien", "sub": "sur site ou PPA" },
+      { "name": "Réseau", "sub": "tarif et carbone en direct" },
+      { "name": "Compteurs", "sub": "tous les sites" }
+    ],
+    "assets": [
+      { "name": "Batteries", "sub": "charge à bas prix, décharge en pointe" },
+      { "name": "Bâtiments", "sub": "CVC et process décalés" },
+      { "name": "Bornes VE", "sub": "flotte prête au départ" }
+    ],
+    "statPeak": "sur les coûts de pointe",
+    "statCo2": "de CO₂ évitées par site / an",
+    "statShifted": "de la charge déplacée vers des heures bas carbone",
+    "statSaved": "économisés sur cinq ans"
+  },
+  "calculator": {
+    "kicker": "Estimation des économies",
+    "title": "Combien GridPilot vous ferait-il économiser ?",
+    "lead": "Ajustez les curseurs à votre entreprise. L’essai remplace cette estimation par une prévision construite à partir de vos propres relevés.",
+    "bill": "Facture d’électricité mensuelle",
+    "sites": "Nombre de sites",
+    "assets": "Équipements pilotables",
+    "battery": "Stockage batterie",
+    "solar": "Solaire PV",
+    "ev": "Bornes VE",
+    "result": "Économies annuelles estimées",
+    "co2": "de CO₂ évitées / an",
+    "five": "sur cinq ans",
+    "share": "de votre facture",
+    "cta": "Obtenir ma prévision détaillée",
+    "note": "Indicatif. Basé sur le prix moyen de l’électricité des entreprises dans l’UE, 0,184 €/kWh (Eurostat, S2 2025), une intensité réseau d’environ 0,25 kg CO₂/kWh et des résultats types d’écrêtement et de décalage par équipement."
+  },
+  "platform": {
+    "kicker": "La plateforme",
+    "title": "Tout ce dont une équipe multi-sites a besoin dès le premier jour",
+    "lead": "Le lot 1 livre le socle SaaS : un compte, plusieurs organisations, de vraies permissions et une traçabilité complète.",
+    "forecastTitle": "Des prévisions qui préviennent tôt",
+    "forecastBody": "Les modèles apprennent vos profils de charge et signalent les prochains pics à l’avance, avec l’action qui les évite.",
+    "contracted": "Puissance souscrite",
+    "now": "Maintenant",
+    "peak": "Pic prévu 14:30",
+    "withBattery": "Avec décharge batterie",
+    "live": "En direct",
+    "realtimeTitle": "Collecte de données en temps réel",
+    "realtimeBody": "Connectez les compteurs de tous vos sites et suivez la consommation sur une seule timeline — bâtiments, batteries et bornes réunis.",
+    "multisiteTitle": "Gestion multi-sites",
+    "multisiteBody": "Sites illimités dans une même organisation, chacun avec ses paramètres, seuils et réponses automatiques.",
+    "rolesTitle": "Des rôles à l’image de votre organisation",
+    "rolesBody": "Administrateur, opérateur, lecteur. Invitez votre équipe, définissez ce que chacun peut modifier, révoquez en un clic.",
+    "configTitle": "Configuration par site",
+    "configBody": "Tarifs, puissance souscrite, limites de confort et spécificités des équipements — définis une fois par site, appliqués automatiquement.",
+    "auditTitle": "Traçabilité complète",
+    "auditBody": "Chaque action est journalisée — qui a changé quoi, quand et pourquoi. Prêt pour les audits de conformité et le reporting CSRD.",
+    "log": [
+      { "time": "09:42", "who": "M. Laurent", "what": "Limite de confort fixée à 23 °C · Lyon-2" },
+      { "time": "07:15", "who": "Pilote auto", "what": "Décharge batterie 40 kW en pointe · Nantes" },
+      { "time": "02:00", "who": "Pilote auto", "what": "Fenêtre de recharge VE décalée · Dépôt Nord" }
+    ]
+  },
+  "waiting": {
+    "kicker": "Le coût de l’attente",
+    "title": "Chaque année sans optimisation creuse l’écart",
+    "chartTitle": "Dépense énergétique annuelle — projection sur 5 ans",
+    "without": "Sans optimisation",
+    "with": "Avec GridPilot",
+    "perYear": "/ an",
+    "cumulative": "Économies cumulées",
+    "cumulativeValue": "210 k€ sur 5 ans",
+    "note": "Projection illustrative pour une entreprise multi-sites de taille moyenne (dépense annuelle actuelle ~110 k€), avec une hausse des prix de +8 %/an, comparée à l’écrêtement, au décalage de charge et à l’optimisation batterie de GridPilot.",
+    "pricesKicker": "Où en sont les prix",
+    "prices": [
+      { "value": "0,184 €/kWh", "label": "Moyenne UE pour les entreprises, S2 2025 (Eurostat)" },
+      { "value": "30–70 %", "label": "d’une facture professionnelle liés aux coûts de pointe" },
+      { "value": "0,199 €/kWh", "label": "Pic de 2022, hors taxes — les prix bougent vite dans les deux sens (Eurostat)" }
+    ],
+    "earlyTitle": "Commencer tôt, c’est cumuler",
+    "earlyBody": "Les économies et les émissions évitées s’accumulent pendant que les prix montent pour les autres.",
+    "earlyCta": "Estimer mes économies"
+  },
+  "how": {
+    "kicker": "Comment ça marche",
+    "title": "Quatre étapes de l’inscription aux économies",
+    "step": "Étape",
+    "steps": [
+      { "title": "Inscription et connexion", "body": "Créez votre organisation, ajoutez vos sites et définissez qui fait quoi." },
+      { "title": "Collecte et apprentissage", "body": "GridPilot agrège les données en direct des bâtiments, batteries et bornes." },
+      { "title": "Prévision et action", "body": "Les pics sont prévus, les actions proposées. Vous validez ou laissez faire." },
+      { "title": "Suivi et reporting", "body": "Suivez la baisse du coût et du carbone, et exportez les deux depuis le journal d’audit." }
+    ]
+  },
+  "band": {
+    "peak": "de consommation de pointe le premier mois",
+    "co2": "de CO₂ évitées par site et par an",
+    "saved": "d’économies projetées sur cinq ans",
+    "logged": "des actions journalisées et traçables"
+  },
+  "useCases": {
+    "kicker": "Une seule plateforme",
+    "title": "Tous les équipements qui consomment",
+    "items": [
+      { "title": "Bâtiments", "body": "CVC, éclairage et process planifiés autour des pics de prix et de carbone — confort maintenu, factures réduites.", "tags": ["Écrêtement", "Décalage de charge"], "image": "Bâtiment tertiaire de nuit" },
+      { "title": "Batteries et solaire", "body": "Stockez votre production, déchargez en pointe. GridPilot choisit le cycle qui maximise l’autoconsommation.", "tags": ["Autoconsommation", "Arbitrage"], "image": "Stockage batterie ou champ solaire" },
+      { "title": "Recharge VE", "body": "La recharge intelligente répartit la charge de la flotte sur les heures bas carbone — chaque véhicule prêt au départ.", "tags": ["Recharge intelligente", "Flotte prête"], "image": "Borne de recharge de nuit" }
+    ]
+  },
+  "proof": {
+    "kicker": "Premiers résultats",
+    "title": "Ce que constatent les premières équipes",
+    "items": [
+      { "quote": "« Nous avons réduit la consommation en heures de pointe de 18 % dès le premier mois. Les prévisions nous permettent d’anticiper les pics avant qu’ils ne coûtent. »", "who": "Responsable des services généraux · Réseau de bureaux régionaux" },
+      { "quote": "« Décaler la recharge sur les heures venteuses a évité 62 tonnes de CO₂ l’an dernier — et a baissé la facture en même temps. »", "who": "Directeur des opérations · Réseau de recharge VE" },
+      { "quote": "« Le journal d’audit nous rassure sur la conformité. Chaque décision est documentée et les chiffres carbone s’exportent directement. »", "who": "Responsable conformité · Coopérative énergétique" }
+    ]
+  },
+  "compare": {
+    "kicker": "Pourquoi GridPilot",
+    "title": "Face à ce que font les entreprises aujourd’hui",
+    "capability": "Fonctionnalité",
+    "sheets": "Tableurs",
+    "bms": "GTB classique",
+    "rows": [
+      { "label": "Collecte de données en temps réel", "gp": "Inclus", "sheets": "Manuel", "bms": "Limité" },
+      { "label": "Prévision de consommation", "gp": "Inclus", "sheets": "Aucun", "bms": "Aucun" },
+      { "label": "Reporting carbone par site", "gp": "Inclus", "sheets": "Manuel", "bms": "Aucun" },
+      { "label": "Contrôle d’accès par rôle", "gp": "Inclus", "sheets": "Aucun", "bms": "Limité" },
+      { "label": "Traçabilité complète", "gp": "Inclus", "sheets": "Aucun", "bms": "Basique" }
+    ]
+  },
+  "faq": {
+    "kicker": "FAQ",
+    "title": "Avant de connecter un site",
+    "more": "Une autre question ?",
+    "moreLink": "Parlez à notre équipe",
+    "items": [
+      { "q": "À quels compteurs et équipements GridPilot se connecte-t-il ?", "a": "Compteurs communicants, sous-compteurs et systèmes de GTB via des protocoles standards (Modbus, BACnet, MQTT) et les API des fournisseurs. Les batteries et bornes de recharge se connectent via les API constructeurs ou OCPP." },
+      { "q": "GridPilot pilote-t-il les équipements automatiquement ?", "a": "Seulement si vous le souhaitez. Chaque site fonctionne en mode conseil, où vous validez chaque action, ou en pilote automatique dans les limites que vous fixez. Chaque action est journalisée dans les deux cas." },
+      { "q": "Où sont hébergées nos données ?", "a": "Dans des centres de données situés dans l’UE, conformément au RGPD. Vos données vous appartiennent : vous pouvez les exporter ou les supprimer à tout moment." },
+      { "q": "Combien de temps prend la mise en service ?", "a": "La plupart des équipes connectent leur premier site en une journée. Les prévisions partent de votre historique de consommation et s’affinent avec les données en direct." },
+      { "q": "Que comprend l’essai gratuit ?", "a": "Un accès complet à la plateforme pour un site, sans carte bancaire. Invitez votre équipe et conservez configuration et historique si vous continuez." }
+    ]
+  },
+  "cta": {
+    "title": "Commencez avant le prochain pic.",
+    "lead": "Essai gratuit, sans carte bancaire. Connectez un site et obtenez votre première prévision — coût et carbone — en une journée.",
+    "primary": "Créer mon espace",
+    "secondary": "Nous contacter"
+  },
+  "footer": { "privacy": "Confidentialité", "terms": "Conditions", "contact": "Contact" },
+  "signup": {
+    "stepOf": "Étape {n} sur 4",
+    "steps": [
+      { "title": "Compte", "subtitle": "Vos informations personnelles" },
+      { "title": "Organisation", "subtitle": "Entreprise et rôle" },
+      { "title": "Premier site", "subtitle": "Ce que nous optimisons" },
+      { "title": "Confirmation", "subtitle": "Vérifier et lancer" }
+    ],
+    "s1Title": "Créez votre compte",
+    "s1Desc": "Commencez par vos informations personnelles. Vous serez le premier administrateur de votre organisation.",
+    "s2Title": "Parlez-nous de votre organisation",
+    "s2Desc": "GridPilot est multi-tenant : votre organisation possède ses sites, ses utilisateurs et ses données.",
+    "s3Title": "Ajoutez votre premier site",
+    "s3Desc": "Un site est un bâtiment, un dépôt ou une installation dont GridPilot suivra et optimisera l’énergie.",
+    "s4Title": "Vérifiez et confirmez",
+    "s4Desc": "Vérifiez que tout est correct. Chaque section reste modifiable après l’inscription.",
+    "firstName": "Prénom",
+    "lastName": "Nom",
+    "email": "E-mail professionnel",
+    "password": "Mot de passe",
+    "passwordPh": "8 caractères minimum",
+    "passwordHint": "8 caractères minimum, dont au moins un chiffre.",
+    "orgName": "Nom de l’organisation",
+    "size": "Taille de l’entreprise",
+    "industry": "Secteur",
+    "industryPh": "Choisissez votre secteur…",
+    "industries": {
+      "offices": "Bureaux et immobilier tertiaire",
+      "retail": "Commerce et distribution",
+      "industry": "Industrie et production",
+      "logistics": "Logistique et flottes",
+      "hospitality": "Hôtellerie et loisirs",
+      "public": "Secteur public et enseignement",
+      "energy": "Services énergétiques",
+      "other": "Autre"
+    },
+    "role": "Votre rôle",
+    "rolePh": "Choisissez votre rôle…",
+    "roles": {
+      "admin": "Administrateur — accès complet et gestion des utilisateurs",
+      "operator": "Opérateur — pilote les équipements et réglages",
+      "reader": "Lecteur — consulte les tableaux de bord"
+    },
+    "roleShort": { "admin": "Administrateur", "operator": "Opérateur", "reader": "Lecteur" },
+    "siteName": "Nom du site",
+    "sitePh": "Siège — Lyon",
+    "address": "Adresse",
+    "manage": "Que va piloter GridPilot sur ce site ?",
+    "manageHint": "Sélectionnez tout ce qui s’applique — modifiable plus tard.",
+    "assets": {
+      "buildings": { "label": "Bâtiments", "hint": "CVC, éclairage" },
+      "batteries": { "label": "Batteries", "hint": "Stockage" },
+      "ev": { "label": "Bornes VE", "hint": "Flotte et visiteurs" }
+    },
+    "spend": "Dépense énergétique annuelle approximative (facultatif)",
+    "spendPh": "Choisissez une tranche…",
+    "spends": { "lt50": "Moins de 50 k€", "50-150": "50 k€ – 150 k€", "150-500": "150 k€ – 500 k€", "gt500": "Plus de 500 k€" },
+    "spendHint": "Nous aide à estimer votre potentiel d’économies.",
+    "reviewAccount": "Compte",
+    "reviewOrg": "Organisation",
+    "reviewSite": "Premier site",
+    "employees": "{size} salariés",
+    "terms": "J’accepte les <terms>Conditions d’utilisation</terms> et la <privacy>Politique de confidentialité</privacy>, et j’autorise GridPilot à traiter les données de mes sites pour établir les prévisions.",
+    "doneTitle": "Bienvenue, {name} !",
+    "doneFallbackName": "à vous",
+    "doneBody": "Votre organisation est prête. Vérifiez votre e-mail, puis rendez-vous sur votre tableau de bord pour connecter votre premier compteur.",
+    "back": "← Retour",
+    "next": "Continuer →",
+    "create": "Créer mon espace →",
+    "haveAccount": "Déjà un compte ?",
+    "signIn": "Se connecter",
+    "quote": "« La mise en service a pris moins d’une journée. Nous avons reçu notre première alerte de pic la même semaine. »",
+    "quoteWho": "Responsable des services généraux · Réseau de bureaux régionaux"
+  },
+  "cookies": {
+    "title": "Vos données, votre choix",
+    "body": "Nous utilisons des cookies essentiels au fonctionnement de GridPilot et, avec votre accord, des cookies de mesure d’audience pour améliorer la plateforme. Aucune donnée n’est vendue.",
+    "policy": "Politique de confidentialité",
+    "customize": "Personnaliser",
+    "refuseAll": "Tout refuser",
+    "acceptAll": "Tout accepter",
+    "prefsTitle": "Préférences de cookies",
+    "prefsBody": "Choisissez les catégories que vous acceptez. Votre choix est conservé 6 mois et reste modifiable depuis le pied de page.",
+    "always": "Toujours actifs",
+    "back": "← Retour",
+    "save": "Enregistrer mes choix",
+    "toggle": "Activer {name}",
+    "categories": {
+      "essential": { "title": "Cookies essentiels", "desc": "Connexion, sécurité et préférences de session. Indispensables au fonctionnement." },
+      "analytics": { "title": "Mesure d’audience", "desc": "Statistiques d’usage anonymisées pour améliorer la plateforme." },
+      "marketing": { "title": "Marketing", "desc": "Personnalisation des contenus et mesure des campagnes." }
+    },
+    "toastAll": "Tous les cookies acceptés.",
+    "toastEssential": "Seuls les cookies essentiels sont actifs.",
+    "toastSaved": "Vos préférences ont été enregistrées.",
+    "reopen": "Rouvrir"
+  }
+}

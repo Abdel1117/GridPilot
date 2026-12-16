@@ -1,0 +1,284 @@
+{
+  "meta": {
+    "title": "GridPilot — Pilot your energy, cut cost and carbon",
+    "description": "GridPilot reads your meters, forecasts consumption and steers buildings, batteries and EV chargers toward the cleanest, cheapest hours.",
+    "signupTitle": "GridPilot — Create your account"
+  },
+  "nav": {
+    "platform": "Platform",
+    "impact": "Impact",
+    "savings": "Savings",
+    "results": "Results",
+    "faq": "FAQ",
+    "trial": "Start free trial",
+    "language": "Language"
+  },
+  "hero": {
+    "tag": "EU business electricity: €0.184/kWh on average · Eurostat, H2 2025",
+    "title": "Pilot your energy. Cut the cost and the carbon.",
+    "lead": "GridPilot reads your meters, forecasts consumption and steers buildings, batteries and EV chargers toward the cleanest, cheapest hours — flattening peaks before they reach the bill.",
+    "trial": "Start free trial",
+    "demo": "Book a demo →",
+    "statPeak": "peak consumption, first month",
+    "statCo2": "CO₂ avoided per site each year",
+    "statOnboard": "to onboard your first site",
+    "image": "Wind turbines or solar field at dusk — dark background blends best",
+    "liveKicker": "Grid is 71% renewable right now",
+    "liveTitle": "Charging window moved to 02:00",
+    "liveBody": "−€310 · −0.4 t CO₂"
+  },
+  "sources": {
+    "label": "Reads and steers",
+    "items": ["Solar PV", "Wind PPA", "Storage", "EV chargers", "Buildings", "Meters"]
+  },
+  "ticker": { "label": "Piloting with teams at", "logo": "Client logo" },
+  "flow": {
+    "kicker": "Cost and carbon, one decision",
+    "title": "The cheapest hour is usually the cleanest hour",
+    "lead": "Prices fall when wind and solar are abundant. Shifting load into those windows cuts the bill and the emissions in the same move — GridPilot optimizes for both and reports both.",
+    "sources": [
+      { "name": "Solar & wind", "sub": "on-site or PPA" },
+      { "name": "Grid supply", "sub": "live tariff & carbon" },
+      { "name": "Meters", "sub": "every site" }
+    ],
+    "assets": [
+      { "name": "Batteries", "sub": "charge cheap, discharge at peak" },
+      { "name": "Buildings", "sub": "HVAC & process shifted" },
+      { "name": "EV chargers", "sub": "fleet ready by departure" }
+    ],
+    "statPeak": "peak demand charges",
+    "statCo2": "CO₂ avoided per site / year",
+    "statShifted": "of load moved to low-carbon hours",
+    "statSaved": "saved over five years"
+  },
+  "calculator": {
+    "kicker": "Savings estimate",
+    "title": "What would GridPilot save you?",
+    "lead": "Move the sliders to match your company. The trial replaces this estimate with a forecast built from your own meter data.",
+    "bill": "Monthly electricity bill",
+    "sites": "Number of sites",
+    "assets": "Assets GridPilot can steer",
+    "battery": "Battery storage",
+    "solar": "Solar PV",
+    "ev": "EV chargers",
+    "result": "Estimated annual savings",
+    "co2": "CO₂ avoided / year",
+    "five": "over five years",
+    "share": "of your bill",
+    "cta": "Get my detailed forecast",
+    "note": "Indicative. Based on the EU average business price of €0.184/kWh (Eurostat, H2 2025), ~0.25 kg CO₂/kWh grid intensity, and typical peak-shaving and load-shifting results per asset type."
+  },
+  "platform": {
+    "kicker": "The platform",
+    "title": "Everything a multi-site team needs on day one",
+    "lead": "Lot 1 ships the SaaS foundation: one account, many organizations, real permissions and a full audit trail.",
+    "forecastTitle": "Forecasting that warns you early",
+    "forecastBody": "Models learn your load patterns and flag the next peak hours ahead, with the action that avoids it.",
+    "contracted": "Contracted power",
+    "now": "Now",
+    "peak": "Forecast peak 14:30",
+    "withBattery": "With battery discharge",
+    "live": "Live",
+    "realtimeTitle": "Real-time data collection",
+    "realtimeBody": "Connect meters across every site and watch consumption land on one timeline — buildings, batteries and chargers together.",
+    "multisiteTitle": "Multi-site management",
+    "multisiteBody": "Unlimited sites under one organization, each with its own parameters, thresholds and automated responses.",
+    "rolesTitle": "Roles that match your org",
+    "rolesBody": "Administrator, operator, reader. Invite your team, scope what each person can change, revoke in one click.",
+    "configTitle": "Per-site configuration",
+    "configBody": "Tariffs, contracted power, comfort limits and equipment specifics — set once per site, applied automatically.",
+    "auditTitle": "Complete audit trail",
+    "auditBody": "Every action logged — who changed what, when and why. Ready for compliance reviews and CSRD reporting.",
+    "log": [
+      { "time": "09:42", "who": "M. Laurent", "what": "Comfort limit set to 23 °C · Lyon-2" },
+      { "time": "07:15", "who": "Autopilot", "what": "Battery discharge 40 kW at peak · Nantes" },
+      { "time": "02:00", "who": "Autopilot", "what": "EV charging window moved · Depot Nord" }
+    ]
+  },
+  "waiting": {
+    "kicker": "The cost of waiting",
+    "title": "Every year without optimization widens the gap",
+    "chartTitle": "Annual energy spend — 5-year projection",
+    "without": "Without optimization",
+    "with": "With GridPilot",
+    "perYear": "/ yr",
+    "cumulative": "Cumulative savings",
+    "cumulativeValue": "€210k over 5 years",
+    "note": "Illustrative projection for a mid-size multi-site company (~€110k current annual spend), assuming +8%/yr market price growth versus GridPilot peak shaving, load shifting and battery optimization.",
+    "pricesKicker": "Where prices stand",
+    "prices": [
+      { "value": "€0.184/kWh", "label": "EU average for business consumers, H2 2025 (Eurostat)" },
+      { "value": "30–70%", "label": "of a commercial bill driven by peak demand charges" },
+      { "value": "€0.199/kWh", "label": "2022 peak, pre-tax — prices move fast in both directions (Eurostat)" }
+    ],
+    "earlyTitle": "Starting early compounds",
+    "earlyBody": "Savings and avoided emissions accumulate while prices rise for everyone else.",
+    "earlyCta": "Estimate my savings"
+  },
+  "how": {
+    "kicker": "How it works",
+    "title": "Four steps from signup to savings",
+    "step": "Step",
+    "steps": [
+      { "title": "Sign up & connect", "body": "Create your organization, add your sites and set who can do what." },
+      { "title": "Collect & learn", "body": "GridPilot aggregates live data from buildings, batteries and chargers." },
+      { "title": "Forecast & act", "body": "Peaks are predicted, actions proposed. You approve or let it run." },
+      { "title": "Track & report", "body": "Watch cost and carbon fall, and export both from the audit log." }
+    ]
+  },
+  "band": {
+    "peak": "peak consumption in month one",
+    "co2": "CO₂ avoided per site each year",
+    "saved": "projected savings over five years",
+    "logged": "of actions logged and traceable"
+  },
+  "useCases": {
+    "kicker": "One platform",
+    "title": "Every asset that draws power",
+    "items": [
+      { "title": "Buildings", "body": "HVAC, lighting and process loads scheduled around price and carbon peaks — comfort held, bills reduced.", "tags": ["Peak shaving", "Load shifting"], "image": "Commercial building at night" },
+      { "title": "Batteries & solar", "body": "Store your own generation, discharge at peak. GridPilot picks the cycle that maximizes self-consumption.", "tags": ["Self-consumption", "Arbitrage"], "image": "Battery storage or solar field" },
+      { "title": "EV charging", "body": "Smart charging spreads fleet load into low-carbon hours — every vehicle ready by departure.", "tags": ["Smart charging", "Fleet ready"], "image": "EV charging station at night" }
+    ]
+  },
+  "proof": {
+    "kicker": "Early results",
+    "title": "What the first teams are seeing",
+    "items": [
+      { "quote": "“We cut peak-hour consumption by 18% in the first month. The forecasts let us anticipate spikes before they cost us.”", "who": "Facility Manager · Regional office network" },
+      { "quote": "“Shifting charging into the windy hours cut 62 tonnes of CO₂ last year — and it lowered the bill at the same time.”", "who": "Operations Director · EV charging network" },
+      { "quote": "“The audit log gives us compliance confidence. Every decision is documented, and the carbon figures export straight out.”", "who": "Compliance Officer · Energy cooperative" }
+    ]
+  },
+  "compare": {
+    "kicker": "Why GridPilot",
+    "title": "Against the two things companies do today",
+    "capability": "Capability",
+    "sheets": "Spreadsheets",
+    "bms": "Legacy BMS",
+    "rows": [
+      { "label": "Real-time data collection", "gp": "Included", "sheets": "Manual", "bms": "Limited" },
+      { "label": "Consumption forecasting", "gp": "Included", "sheets": "None", "bms": "None" },
+      { "label": "Carbon reporting per site", "gp": "Included", "sheets": "Manual", "bms": "None" },
+      { "label": "Role-based access control", "gp": "Included", "sheets": "None", "bms": "Limited" },
+      { "label": "Complete audit trail", "gp": "Included", "sheets": "None", "bms": "Basic" }
+    ]
+  },
+  "faq": {
+    "kicker": "FAQ",
+    "title": "Before you connect a site",
+    "more": "Something else?",
+    "moreLink": "Talk to our team",
+    "items": [
+      { "q": "Which meters and equipment does GridPilot connect to?", "a": "Utility smart meters, sub-meters and building systems over standard protocols (Modbus, BACnet, MQTT) and supplier APIs. Batteries and EV chargers connect through their manufacturer APIs or OCPP." },
+      { "q": "Does GridPilot control equipment automatically?", "a": "Only if you want it to. Each site runs in advisory mode, where you approve every action, or on autopilot within the limits you set. Every action is logged either way." },
+      { "q": "Where is our data hosted?", "a": "In EU data centres, under GDPR. You own your data and can export or delete it at any time." },
+      { "q": "How long does onboarding take?", "a": "Most teams connect their first site in a day. Forecasts start from your historical meter data and sharpen as live data accumulates." },
+      { "q": "What does the free trial include?", "a": "Full platform access for one site, no card required. Invite your team, and keep your configuration and history if you continue." }
+    ]
+  },
+  "cta": {
+    "title": "Start before the next peak.",
+    "lead": "Free trial, no card required. Connect one site and see your first forecast — cost and carbon — within a day.",
+    "primary": "Create my workspace",
+    "secondary": "Talk to us"
+  },
+  "footer": { "privacy": "Privacy", "terms": "Terms", "contact": "Contact" },
+  "signup": {
+    "stepOf": "Step {n} of 4",
+    "steps": [
+      { "title": "Account", "subtitle": "Your personal details" },
+      { "title": "Organization", "subtitle": "Company & your role" },
+      { "title": "First site", "subtitle": "What we will optimize" },
+      { "title": "Confirm", "subtitle": "Review and launch" }
+    ],
+    "s1Title": "Create your account",
+    "s1Desc": "Start with your personal details. You will be the first administrator of your organization.",
+    "s2Title": "Tell us about your organization",
+    "s2Desc": "GridPilot is multi-tenant: your organization owns its sites, users and data.",
+    "s3Title": "Add your first site",
+    "s3Desc": "A site is a building, depot or facility whose energy GridPilot will monitor and optimize.",
+    "s4Title": "Review & confirm",
+    "s4Desc": "Check everything looks right. You can edit any section after signup.",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "email": "Work email",
+    "password": "Password",
+    "passwordPh": "8+ characters",
+    "passwordHint": "Minimum 8 characters, with at least one number.",
+    "orgName": "Organization name",
+    "size": "Company size",
+    "industry": "Industry",
+    "industryPh": "Select your industry…",
+    "industries": {
+      "offices": "Offices & commercial real estate",
+      "retail": "Retail & distribution",
+      "industry": "Manufacturing & industry",
+      "logistics": "Logistics & fleets",
+      "hospitality": "Hospitality & leisure",
+      "public": "Public sector & education",
+      "energy": "Energy services & utilities",
+      "other": "Other"
+    },
+    "role": "Your role",
+    "rolePh": "Select your role…",
+    "roles": {
+      "admin": "Administrator — full access & user management",
+      "operator": "Operator — controls equipment & settings",
+      "reader": "Reader — monitors dashboards only"
+    },
+    "roleShort": { "admin": "Administrator", "operator": "Operator", "reader": "Reader" },
+    "siteName": "Site name",
+    "sitePh": "Headquarters — Lyon",
+    "address": "Address",
+    "manage": "What will GridPilot manage here?",
+    "manageHint": "Select all that apply — you can change this later.",
+    "assets": {
+      "buildings": { "label": "Buildings", "hint": "HVAC, lighting" },
+      "batteries": { "label": "Batteries", "hint": "Storage" },
+      "ev": { "label": "EV chargers", "hint": "Fleet & visitors" }
+    },
+    "spend": "Approx. annual energy spend (optional)",
+    "spendPh": "Select a range…",
+    "spends": { "lt50": "Less than €50k", "50-150": "€50k – €150k", "150-500": "€150k – €500k", "gt500": "More than €500k" },
+    "spendHint": "Helps us estimate your savings potential.",
+    "reviewAccount": "Account",
+    "reviewOrg": "Organization",
+    "reviewSite": "First site",
+    "employees": "{size} employees",
+    "terms": "I agree to the <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>, and consent to GridPilot processing my site data to provide forecasting.",
+    "doneTitle": "Welcome aboard, {name}!",
+    "doneFallbackName": "there",
+    "doneBody": "Your organization is set up. Check your inbox to verify your email, then head to your dashboard to connect your first meter.",
+    "back": "← Back",
+    "next": "Continue →",
+    "create": "Create my workspace →",
+    "haveAccount": "Already have an account?",
+    "signIn": "Sign in",
+    "quote": "“Onboarding took less than a day. We saw our first peak alert the same week.”",
+    "quoteWho": "Facility Manager · Regional office network"
+  },
+  "cookies": {
+    "title": "Your data, your choice",
+    "body": "We use cookies that GridPilot needs to work and, with your consent, audience measurement cookies to improve the platform. No data is sold.",
+    "policy": "Privacy policy",
+    "customize": "Customize",
+    "refuseAll": "Refuse all",
+    "acceptAll": "Accept all",
+    "prefsTitle": "Cookie preferences",
+    "prefsBody": "Choose the categories you accept. Your choice is kept for 6 months and can be changed from the footer.",
+    "always": "Always on",
+    "back": "← Back",
+    "save": "Save my choices",
+    "toggle": "Toggle {name}",
+    "categories": {
+      "essential": { "title": "Essential cookies", "desc": "Sign-in, security and session preferences. Required for the platform to work." },
+      "analytics": { "title": "Audience measurement", "desc": "Anonymised usage statistics to improve the platform." },
+      "marketing": { "title": "Marketing", "desc": "Content personalisation and campaign measurement." }
+    },
+    "toastAll": "All cookies accepted.",
+    "toastEssential": "Only essential cookies are active.",
+    "toastSaved": "Your preferences have been saved.",
+    "reopen": "Reopen"
+  }
+}
