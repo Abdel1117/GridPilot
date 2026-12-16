@@ -188,7 +188,7 @@
     "stepOf": "Step {n} of 4",
     "steps": [
       { "title": "Account", "subtitle": "Your personal details" },
-      { "title": "Organization", "subtitle": "Company & your role" },
+      { "title": "Organization", "subtitle": "Your company" },
       { "title": "First site", "subtitle": "What we will optimize" },
       { "title": "Confirm", "subtitle": "Review and launch" }
     ],
@@ -204,6 +204,7 @@
     "lastName": "Last name",
     "email": "Work email",
     "emailInvalid": "This address is incomplete. Example: marie@company.com",
+    "emailUsed": "An account already uses this address.",
     "password": "Password",
     "passwordPh": "8+ characters",
     "passwordHint": "Minimum 8 characters, with at least one number.",
@@ -221,14 +222,7 @@
       "energy": "Energy services & utilities",
       "other": "Other"
     },
-    "role": "Your role",
-    "rolePh": "Select your role…",
-    "roles": {
-      "admin": "Administrator — full access & user management",
-      "operator": "Operator — controls equipment & settings",
-      "reader": "Reader — monitors dashboards only"
-    },
-    "roleShort": { "admin": "Administrator", "operator": "Operator", "reader": "Reader" },
+    "asAdmin": "You are its administrator",
     "siteName": "Site name",
     "sitePh": "Headquarters — Lyon",
     "address": "Address",
@@ -250,10 +244,13 @@
     "terms": "I agree to the <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>, and consent to GridPilot processing my site data to provide forecasting.",
     "doneTitle": "Welcome aboard, {name}!",
     "doneFallbackName": "there",
-    "doneBody": "Your organization is set up. Check your inbox to verify your email, then head to your dashboard to connect your first meter.",
+    "doneBody": "Your account, your organization and your first site are saved. The dashboard opens soon: you will sign in with this email and password.",
     "back": "← Back",
     "next": "Continue →",
     "create": "Create my workspace →",
+    "sending": "Creating…",
+    "sendFailed": "We couldn’t create your account. Your answers are kept: please try again in a moment.",
+    "sendInvalid": "One of your answers was not accepted. Go back to check them, then try again.",
     "haveAccount": "Already have an account?",
     "signIn": "Sign in",
     "quote": "“Onboarding took less than a day. We saw our first peak alert the same week.”",

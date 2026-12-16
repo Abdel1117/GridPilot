@@ -5,19 +5,21 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link } from '@/i18n/navigation';
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher';
+import { register } from '@/lib/api';
 
 type Form = {
   firstName: string; lastName: string; email: string; password: string;
-  orgName: string; size: string; industry: string; role: string;
+  orgName: string; size: string; industry: string;
   siteName: string; siteAddress: string; assets: string[]; spend: string; terms: boolean;
 };
-const EMPTY: Form = { firstName: '', lastName: '', email: '', password: '', orgName: '', size: '', industry: '', role: '', siteName: '', siteAddress: '', assets: [], spend: '', terms: false };
-const SIZES = ['1–10', '11–50', '51–250', '250+'];
+const EMPTY: Form = { firstName: '', lastName: '', email: '', password: '', orgName: '', size: '', industry: '', siteName: '', siteAddress: '', assets: [], spend: '', terms: false };
+// The values below are the ones the API expects (backend/app/models/types.py).
+const SIZES = ['1-10', '11-50', '51-250', '250+'];
 const INDUSTRIES = ['offices', 'retail', 'industry', 'logistics', 'hospitality', 'public', 'energy', 'other'];
-const ROLES = ['admin', 'operator', 'reader'];
 const ASSETS = [['buildings', 'ph-buildings'], ['batteries', 'ph-battery-charging'], ['ev', 'ph-plug-charging']] as const;
 const SPENDS = ['lt50', '50-150', '150-500', 'gt500'];
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const sizeLabel = (size: string) => size.replace('-', '–');
 
 // Switching language remounts the page, so the draft lives outside the component.
 // Memory only, never browser storage: it holds a password.
@@ -66,25 +68,47 @@ export default function SignupWizard() {
   const [f, setF] = useState<Form>(draft.form);
   const [moved, setMoved] = useState(false);
   const [emailLeft, setEmailLeft] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [failure, setFailure] = useState<'sendFailed' | 'sendInvalid' | null>(null);
+  // What the API said about an address. It holds until the address changes.
+  const [refused, setRefused] = useState<{ email: string; reason: 'emailUsed' | 'emailInvalid' } | null>(null);
   const set = <K extends keyof Form>(k: K, v: Form[K]) => setF((p) => ({ ...p, [k]: v }));
 
   useEffect(() => {
     draft = { step, done, form: done ? { ...EMPTY, firstName: f.firstName } : f };
   }, [step, done, f]);
 
-  const emailOk = EMAIL.test(f.email.trim());
+  const email = f.email.trim();
+  const emailRefused = refused?.email === email ? refused.reason : null;
+  const emailOk = EMAIL.test(email) && !emailRefused;
+  const emailError = emailRefused ?? (emailLeft && email && !emailOk ? 'emailInvalid' : null);
   const canNext =
     step === 1 ? !!f.firstName.trim() && emailOk && f.password.length >= 8 && /\d/.test(f.password)
-    : step === 2 ? !!f.orgName.trim() && !!f.size && !!f.role
+    : step === 2 ? !!f.orgName.trim() && !!f.size
     : step === 3 ? !!f.siteName.trim() && f.assets.length > 0
     : f.terms;
 
-  const goTo = (n: number) => { setMoved(true); setStep(n); };
+  const goTo = (n: number) => { setMoved(true); setFailure(null); setStep(n); };
+  const create = async () => {
+    setSending(true);
+    setFailure(null);
+    const result = await register({
+      account: { first_name: f.firstName.trim(), last_name: f.lastName.trim() || null, email, password: f.password },
+      organization: { name: f.orgName.trim(), size: f.size, industry: f.industry || null },
+      site: { name: f.siteName.trim(), address: f.siteAddress.trim() || null, assets: f.assets, annual_spend: f.spend || null },
+      accept_terms: f.terms,
+    });
+    setSending(false);
+    if (result.status === 'created') setDone(true);
+    else if (result.status === 'email-used' || (result.status === 'invalid' && result.fields.includes('account.email'))) {
+      setRefused({ email, reason: result.status === 'invalid' ? 'emailInvalid' : 'emailUsed' });
+      goTo(1);
+    } else setFailure(result.status === 'invalid' ? 'sendInvalid' : 'sendFailed');
+  };
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    if (!canNext) return;
-    // TODO: POST to your API (Lot 1: auth, organisations, roles) on the final step.
-    if (step === 4) setDone(true); else goTo(step + 1);
+    if (!canNext || sending) return;
+    if (step === 4) void create(); else goTo(step + 1);
   };
 
   const steps = t.raw('steps') as { title: string; subtitle: string }[];
@@ -162,18 +186,18 @@ export default function SignupWizard() {
                       {step === 1 && (
                         <>
                           <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) minmax(0,1fr)', gap: 'var(--space-4)' }}>
-                            <Field label={t('firstName')}>{(c) => <input {...c} className="input" autoComplete="given-name" placeholder="Marie" value={f.firstName} onChange={(e) => set('firstName', e.target.value)} />}</Field>
-                            <Field label={t('lastName')}>{(c) => <input {...c} className="input" autoComplete="family-name" placeholder="Dupont" value={f.lastName} onChange={(e) => set('lastName', e.target.value)} />}</Field>
+                            <Field label={t('firstName')}>{(c) => <input {...c} className="input" autoComplete="given-name" maxLength={100} placeholder="Marie" value={f.firstName} onChange={(e) => set('firstName', e.target.value)} />}</Field>
+                            <Field label={t('lastName')}>{(c) => <input {...c} className="input" autoComplete="family-name" maxLength={100} placeholder="Dupont" value={f.lastName} onChange={(e) => set('lastName', e.target.value)} />}</Field>
                           </div>
-                          <Field label={t('email')} error={emailLeft && f.email && !emailOk ? t('emailInvalid') : undefined}>{(c) => <input {...c} className="input" type="email" autoComplete="email" placeholder="marie@company.com" value={f.email} onChange={(e) => set('email', e.target.value)} onBlur={() => setEmailLeft(true)} />}</Field>
-                          <Field label={t('password')} hint={t('passwordHint')}>{(c) => <input {...c} className="input" type="password" autoComplete="new-password" placeholder={t('passwordPh')} value={f.password} onChange={(e) => set('password', e.target.value)} />}</Field>
+                          <Field label={t('email')} error={emailError ? t(emailError) : undefined}>{(c) => <input {...c} className="input" type="email" autoComplete="email" maxLength={254} placeholder="marie@company.com" value={f.email} onChange={(e) => set('email', e.target.value)} onBlur={() => setEmailLeft(true)} />}</Field>
+                          <Field label={t('password')} hint={t('passwordHint')}>{(c) => <input {...c} className="input" type="password" autoComplete="new-password" maxLength={128} placeholder={t('passwordPh')} value={f.password} onChange={(e) => set('password', e.target.value)} />}</Field>
                         </>
                       )}
                       {step === 2 && (
                         <>
-                          <Field label={t('orgName')}>{(c) => <input {...c} className="input" autoComplete="organization" placeholder="Acme Industries" value={f.orgName} onChange={(e) => set('orgName', e.target.value)} />}</Field>
+                          <Field label={t('orgName')}>{(c) => <input {...c} className="input" autoComplete="organization" maxLength={200} placeholder="Acme Industries" value={f.orgName} onChange={(e) => set('orgName', e.target.value)} />}</Field>
                           <ChoiceGroup label={t('size')} columns={4}>
-                            {SIZES.map((s) => <button key={s} type="button" className="choice" aria-pressed={f.size === s} onClick={() => set('size', s)}>{s}</button>)}
+                            {SIZES.map((s) => <button key={s} type="button" className="choice" aria-pressed={f.size === s} onClick={() => set('size', s)}>{sizeLabel(s)}</button>)}
                           </ChoiceGroup>
                           <Field label={t('industry')}>
                             {(c) => (
@@ -183,20 +207,12 @@ export default function SignupWizard() {
                               </select>
                             )}
                           </Field>
-                          <Field label={t('role')}>
-                            {(c) => (
-                              <select {...c} className="input" value={f.role} onChange={(e) => set('role', e.target.value)}>
-                                <option value="">{t('rolePh')}</option>
-                                {ROLES.map((k) => <option key={k} value={k}>{t(`roles.${k}`)}</option>)}
-                              </select>
-                            )}
-                          </Field>
                         </>
                       )}
                       {step === 3 && (
                         <>
-                          <Field label={t('siteName')}>{(c) => <input {...c} className="input" placeholder={t('sitePh')} value={f.siteName} onChange={(e) => set('siteName', e.target.value)} />}</Field>
-                          <Field label={t('address')}>{(c) => <input {...c} className="input" autoComplete="street-address" placeholder="12 rue de la République, 69002 Lyon" value={f.siteAddress} onChange={(e) => set('siteAddress', e.target.value)} />}</Field>
+                          <Field label={t('siteName')}>{(c) => <input {...c} className="input" placeholder={t('sitePh')} maxLength={200} value={f.siteName} onChange={(e) => set('siteName', e.target.value)} />}</Field>
+                          <Field label={t('address')}>{(c) => <input {...c} className="input" autoComplete="street-address" maxLength={300} placeholder="12 rue de la République, 69002 Lyon" value={f.siteAddress} onChange={(e) => set('siteAddress', e.target.value)} />}</Field>
                           <ChoiceGroup label={t('manage')} hint={t('manageHint')} columns={3}>
                             {ASSETS.map(([k, icon]) => {
                               const on = f.assets.includes(k);
@@ -225,7 +241,7 @@ export default function SignupWizard() {
                         <>
                           {[
                             [t('reviewAccount'), [f.firstName, f.lastName].filter(Boolean).join(' '), f.email],
-                            [t('reviewOrg'), f.orgName, [f.size && t('employees', { size: f.size }), f.role && t(`roleShort.${f.role}`)].filter(Boolean).join(' · ')],
+                            [t('reviewOrg'), f.orgName, [f.size && t('employees', { size: sizeLabel(f.size) }), t('asAdmin')].filter(Boolean).join(' · ')],
                             [t('reviewSite'), f.siteName, [f.siteAddress, f.assets.map(assetLabel).join(', ')].filter(Boolean).join(' · ')],
                           ].map(([kicker, title, detail]) => (
                             <div key={kicker} className="card elev-sm" style={{ padding: 'var(--space-6)', gap: 'var(--space-1)' }}>
@@ -246,15 +262,17 @@ export default function SignupWizard() {
               </motion.div>
             </AnimatePresence>
 
+            {failure && !done ? <p role="alert" className="field-note field-note--error" style={{ margin: 'var(--space-6) 0 0' }}>{t(failure)}</p> : null}
+
             {!done && (
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 'var(--space-4)', marginTop: 'calc(var(--space-8) * 1.25)' }}>
                 {step > 1 ? (
-                  <button type="button" className="btn btn-ghost" style={{ whiteSpace: 'nowrap' }} onClick={() => goTo(step - 1)}>{t('back')}</button>
+                  <button type="button" className="btn btn-ghost" style={{ whiteSpace: 'nowrap' }} disabled={sending} onClick={() => goTo(step - 1)}>{t('back')}</button>
                 ) : (
                   <span style={{ fontSize: 13, color: 'var(--color-neutral-500)' }}>{t('haveAccount')} <a href="#">{t('signIn')}</a></span>
                 )}
-                <button type="submit" className="btn btn-primary btn-lg" disabled={!canNext} style={{ flex: 'none' }}>
-                  {step === 4 ? t('create') : t('next')}
+                <button type="submit" className="btn btn-primary btn-lg" disabled={!canNext || sending} style={{ flex: 'none' }}>
+                  {sending ? t('sending') : step === 4 ? t('create') : t('next')}
                 </button>
               </div>
             )}

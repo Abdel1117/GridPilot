@@ -188,7 +188,7 @@
     "stepOf": "Étape {n} sur 4",
     "steps": [
       { "title": "Compte", "subtitle": "Vos informations personnelles" },
-      { "title": "Organisation", "subtitle": "Entreprise et rôle" },
+      { "title": "Organisation", "subtitle": "Votre entreprise" },
       { "title": "Premier site", "subtitle": "Ce que nous optimisons" },
       { "title": "Confirmation", "subtitle": "Vérifier et lancer" }
     ],
@@ -204,6 +204,7 @@
     "lastName": "Nom",
     "email": "E-mail professionnel",
     "emailInvalid": "Adresse incomplète. Exemple : marie@entreprise.fr",
+    "emailUsed": "Un compte existe déjà avec cette adresse.",
     "password": "Mot de passe",
     "passwordPh": "8 caractères minimum",
     "passwordHint": "8 caractères minimum, dont au moins un chiffre.",
@@ -221,14 +222,7 @@
       "energy": "Services énergétiques",
       "other": "Autre"
     },
-    "role": "Votre rôle",
-    "rolePh": "Choisissez votre rôle…",
-    "roles": {
-      "admin": "Administrateur — accès complet et gestion des utilisateurs",
-      "operator": "Opérateur — pilote les équipements et réglages",
-      "reader": "Lecteur — consulte les tableaux de bord"
-    },
-    "roleShort": { "admin": "Administrateur", "operator": "Opérateur", "reader": "Lecteur" },
+    "asAdmin": "Vous en êtes l’administrateur",
     "siteName": "Nom du site",
     "sitePh": "Siège — Lyon",
     "address": "Adresse",
@@ -250,10 +244,13 @@
     "terms": "J’accepte les <terms>Conditions d’utilisation</terms> et la <privacy>Politique de confidentialité</privacy>, et j’autorise GridPilot à traiter les données de mes sites pour établir les prévisions.",
     "doneTitle": "Bienvenue, {name} !",
     "doneFallbackName": "à vous",
-    "doneBody": "Votre organisation est prête. Vérifiez votre e-mail, puis rendez-vous sur votre tableau de bord pour connecter votre premier compteur.",
+    "doneBody": "Votre compte, votre organisation et votre premier site sont enregistrés. Le tableau de bord ouvrira bientôt : vous vous y connecterez avec cet e-mail et ce mot de passe.",
     "back": "← Retour",
     "next": "Continuer →",
     "create": "Créer mon espace →",
+    "sending": "Création en cours…",
+    "sendFailed": "Nous n’avons pas pu créer votre compte. Vos réponses sont conservées : réessayez dans un instant.",
+    "sendInvalid": "Une de vos réponses n’a pas été acceptée. Revenez en arrière pour les vérifier, puis réessayez.",
     "haveAccount": "Déjà un compte ?",
     "signIn": "Se connecter",
     "quote": "« La mise en service a pris moins d’une journée. Nous avons reçu notre première alerte de pic la même semaine. »",
