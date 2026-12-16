@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Inter } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
@@ -6,7 +7,11 @@ import type { ReactNode } from 'react';
 import { routing, type Locale } from '@/i18n/routing';
 import FluxCursor from '@/components/effects/FluxCursor';
 import CookieBanner from '@/components/CookieBanner';
+import '@phosphor-icons/web/regular';
 import '../globals.css';
+
+// Downloaded at build time and served from our own domain: no visitor data goes to Google.
+const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' });
 
 type Props = { children: ReactNode; params: { locale: string } };
 
@@ -29,10 +34,7 @@ export default async function LocaleLayout({ children, params: { locale } }: Pro
   const messages = await getMessages();
 
   return (
-    <html lang={locale}>
-      <head>
-        <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
-      </head>
+    <html lang={locale} className={inter.variable}>
       <body>
         <NextIntlClientProvider messages={messages}>
           {children}

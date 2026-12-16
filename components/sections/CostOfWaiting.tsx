@@ -41,10 +41,10 @@ export default function CostOfWaiting() {
                 {[50, 115, 180, 245].map((y) => <line key={y} x1="70" y1={y} x2="760" y2={y} />)}
               </g>
               <line x1="70" y1="310" x2="760" y2="310" stroke="var(--color-neutral-800)" strokeWidth="1" />
-              <g fontFamily="Inter" fontSize="11" fill="var(--color-neutral-600)" textAnchor="end">
+              <g fontSize="11" fill="var(--color-neutral-600)" textAnchor="end">
                 {Y.map(([y, v]) => <text key={y} x="58" y={y}>{formatEurCompact(v, locale)}</text>)}
               </g>
-              <g fontFamily="Inter" fontSize="11" fill="var(--color-neutral-600)" textAnchor="middle">
+              <g fontSize="11" fill="var(--color-neutral-600)" textAnchor="middle">
                 {YEARS.map(([x, yr]) => <text key={yr} x={x} y="336">{yr}</text>)}
               </g>
               <path d="M 70 280 C 250 256, 500 192, 760 85 L 760 228 C 500 238, 250 256, 70 280 Z" fill="url(#gapFill)" />
@@ -52,12 +52,12 @@ export default function CostOfWaiting() {
               <path d="M 70 280 C 250 270, 500 249, 760 228" fill="none" stroke="var(--color-accent)" strokeWidth="3" strokeLinecap="round" />
               <circle cx="760" cy="85" r="4.5" fill="var(--color-neutral-500)" />
               <circle cx="760" cy="228" r="4.5" fill="var(--color-accent)" />
-              <text x="748" y="70" fontFamily="Inter" fontSize="13" fill="var(--color-neutral-300)" textAnchor="end">{formatEurCompact(187000, locale)} {t('perYear')}</text>
-              <text x="748" y="255" fontFamily="Inter" fontSize="13" fill="var(--color-accent-300)" textAnchor="end">{formatEurCompact(113000, locale)} {t('perYear')}</text>
+              <text x="748" y="70" fontSize="13" fill="var(--color-neutral-300)" textAnchor="end">{formatEurCompact(187000, locale)} {t('perYear')}</text>
+              <text x="748" y="255" fontSize="13" fill="var(--color-accent-300)" textAnchor="end">{formatEurCompact(113000, locale)} {t('perYear')}</text>
               <line x1="600" y1="132" x2="600" y2="236" stroke="var(--color-accent-700)" strokeWidth="1" strokeDasharray="3 4" />
               <rect x="508" y="158" width="184" height="46" rx="8" fill="var(--color-accent-900)" stroke="var(--color-accent-700)" strokeWidth="1" />
-              <text x="600" y="177" fontFamily="Inter" fontSize="12" fill="var(--color-neutral-300)" textAnchor="middle">{t('cumulative')}</text>
-              <text x="600" y="195" fontFamily="Inter" fontSize="15" fill="var(--color-accent-200)" textAnchor="middle">{t('cumulativeValue')}</text>
+              <text x="600" y="177" fontSize="12" fill="var(--color-neutral-300)" textAnchor="middle">{t('cumulative')}</text>
+              <text x="600" y="195" fontSize="15" fill="var(--color-accent-200)" textAnchor="middle">{t('cumulativeValue')}</text>
             </svg>
             <p className="card-meta" style={{ marginTop: 'var(--space-6)' }}>{t('note')}</p>
           </div>

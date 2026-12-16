@@ -21,15 +21,15 @@ export default function PlatformBento() {
             <span className="card-body" style={{ ...body, maxWidth: '52ch' }}>{t('forecastBody')}</span>
             <svg viewBox="0 0 640 150" style={{ width: '100%', height: 'auto', marginTop: 'var(--space-4)' }} aria-hidden>
               <line x1="0" y1="42" x2="640" y2="42" stroke="var(--color-neutral-600)" strokeWidth="1" strokeDasharray="4 5" />
-              <text x="0" y="34" fontFamily="Inter" fontSize="11" fill="var(--color-neutral-500)">{t('contracted')}</text>
+              <text x="0" y="34" fontSize="11" fill="var(--color-neutral-500)">{t('contracted')}</text>
               <line x1="330" y1="10" x2="330" y2="146" stroke="var(--color-neutral-800)" strokeWidth="1" />
-              <text x="338" y="144" fontFamily="Inter" fontSize="11" fill="var(--color-neutral-500)">{t('now')}</text>
+              <text x="338" y="144" fontSize="11" fill="var(--color-neutral-500)">{t('now')}</text>
               <path d="M0 120 C 60 118, 90 96, 150 92 S 250 110, 330 84" fill="none" stroke="var(--color-neutral-400)" strokeWidth="2" strokeLinecap="round" />
               <path d="M330 84 C 380 70, 410 30, 450 28 S 520 80, 640 96" fill="none" stroke="var(--color-neutral-600)" strokeWidth="2" strokeDasharray="5 5" strokeLinecap="round" />
               <path d="M330 84 C 380 74, 410 52, 450 52 S 520 84, 640 98" fill="none" stroke="var(--color-accent)" strokeWidth="2.5" strokeLinecap="round" />
               <circle cx="450" cy="28" r="5" fill="var(--color-neutral-400)" style={{ animation: 'gp-pulse 2.4s ease-in-out infinite' }} />
-              <text x="462" y="22" fontFamily="Inter" fontSize="11" fill="var(--color-neutral-300)">{t('peak')}</text>
-              <text x="462" y="68" fontFamily="Inter" fontSize="11" fill="var(--color-accent-300)">{t('withBattery')}</text>
+              <text x="462" y="22" fontSize="11" fill="var(--color-neutral-300)">{t('peak')}</text>
+              <text x="462" y="68" fontSize="11" fill="var(--color-accent-300)">{t('withBattery')}</text>
             </svg>
           </SpotlightCard>
 

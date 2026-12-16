@@ -22,7 +22,7 @@ export default function EnergyFlow() {
               <path d="M170 60 C 300 60, 340 120, 470 120" /><path d="M170 120 L 470 120" /><path d="M170 180 C 300 180, 340 120, 470 120" />
               <path d="M530 120 C 660 120, 700 60, 830 60" /><path d="M530 120 L 830 120" /><path d="M530 120 C 660 120, 700 180, 830 180" />
             </g>
-            <g fontFamily="Inter" fontSize="13" fill="var(--color-neutral-300)">
+            <g fontSize="13" fill="var(--color-neutral-300)">
               {sources.map((s, i) => (
                 <g key={s.name} textAnchor="end">
                   <text x="160" y={ROWS[i]}>{s.name}</text>
@@ -37,8 +37,8 @@ export default function EnergyFlow() {
               ))}
             </g>
             <rect x="472" y="86" width="56" height="68" rx="10" fill="var(--color-accent-900)" stroke="var(--color-accent-600)" strokeWidth="1" />
-            <text x="500" y="116" fontFamily="Inter" fontSize="11" fill="var(--color-accent-200)" textAnchor="middle">Grid</text>
-            <text x="500" y="132" fontFamily="Inter" fontSize="11" fill="var(--color-accent-200)" textAnchor="middle">Pilot</text>
+            <text x="500" y="116" fontSize="11" fill="var(--color-accent-200)" textAnchor="middle">Grid</text>
+            <text x="500" y="132" fontSize="11" fill="var(--color-accent-200)" textAnchor="middle">Pilot</text>
           </svg>
           <div className="grid-stats" style={{ borderTop: '1px solid var(--color-neutral-900)', paddingTop: 'var(--space-8)' }}>
             <div><CountUp to={18} kind="neg-pct" style={{ fontSize: 30 }} /><div className="stat-label">{t('statPeak')}</div></div>
