@@ -30,3 +30,37 @@ class NotAuthenticated(AppError):
 
 class NotAllowed(AppError):
     """We know who is asking, and their role doesn't allow it."""
+
+
+class EmailAlreadyUsed(Conflict):
+    code = "email_already_used"
+    message = "An account already uses this email address."
+
+
+class InvalidCredentials(NotAuthenticated):
+    """Says the same thing for an unknown email and for a wrong password."""
+
+    code = "invalid_credentials"
+    message = "Wrong email address or password."
+
+
+class InvalidToken(NotAuthenticated):
+    code = "invalid_token"
+    message = "The session is missing, invalid or expired."
+
+
+class RoleNotAllowed(NotAllowed):
+    code = "role_not_allowed"
+    message = "Your role in this organisation doesn't allow this action."
+
+
+class OrganizationNotFound(NotFound):
+    """Also raised for an organisation the caller doesn't belong to."""
+
+    code = "organization_not_found"
+    message = "This organisation doesn't exist."
+
+
+class SiteNotFound(NotFound):
+    code = "site_not_found"
+    message = "This site doesn't exist."

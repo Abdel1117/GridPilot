@@ -27,12 +27,12 @@ testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 100
-extend-exclude = ["alembic/versions"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "ASYNC"]
 # Depends() in a default argument is how FastAPI injects dependencies.
 extend-ignore = ["B008"]
+per-file-ignores = { "alembic/versions/*" = ["E501"] }
 
 [dependency-groups]
 dev = [

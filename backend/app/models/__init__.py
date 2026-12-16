@@ -9,3 +9,10 @@ metadata.naming_convention = {
     "fk": "fk_%(table_name)s_%(column_0_N_name)s",
     "pk": "pk_%(table_name)s",
 }
+
+from app.models.audit_entry import AuditEntry  # noqa: E402
+from app.models.organization import Membership, Organization  # noqa: E402
+from app.models.site import Site  # noqa: E402
+from app.models.user import User  # noqa: E402
+
+__all__ = ["AuditEntry", "Membership", "Organization", "Site", "User", "metadata"]
