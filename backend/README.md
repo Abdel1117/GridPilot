@@ -8,7 +8,7 @@ FastAPI, PostgreSQL, SQLModel and Alembic, on Python 3.13. Dependencies are lock
 cd backend
 cp .env.example .env        # then fill in JWT_SECRET, the file says how
 cd ..
-docker compose up           # PostgreSQL on 5433, API on http://localhost:8000
+docker compose up backend   # PostgreSQL on 5433, API on http://localhost:8000
 ```
 
 The interactive docs are at http://localhost:8000/api/docs. Migrations run when the container starts.
@@ -105,4 +105,6 @@ Read the generated file before running it.
 
 - Confirm email addresses: today, anyone can sign up with someone else's.
 - Password reset, and invitations to an organisation. Both need to send emails.
-- Limit the attempts on `/api/auth/login` and `/api/auth/register`.
+- HTTPS, with the domain name. Then remove `COOKIE_SECURE=false` and `API_DOCS=true` from the settings.
+
+nginx limits login and sign-up to 10 a minute per visitor, with a burst of 10. The API has no limit of its own: in production, only nginx may reach it.

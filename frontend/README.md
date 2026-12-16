@@ -12,7 +12,7 @@ npm run dev
 
 Open http://localhost:3000. You are redirected to `/fr` or `/en` based on your browser language.
 
-The sign-up form needs the API: run `docker compose up -d` from the root. Next.js forwards `/api` to `API_URL`, `http://127.0.0.1:8000` by default. The value is read by `next build`, so set it before building.
+The sign-up form needs the API: run `docker compose up -d backend` from the root. With `npm run dev`, Next.js forwards `/api` to `API_URL`, `http://127.0.0.1:8000` by default. Behind nginx, `/api` never reaches Next.js.
 
 ## Structure
 
