@@ -1,9 +1,9 @@
 'use client';
 
-import { motion, useReducedMotion } from 'motion/react';
-import type { CSSProperties, MouseEvent, ReactNode } from 'react';
+import { motion, useReducedMotion, type MotionStyle } from 'motion/react';
+import type { MouseEvent, ReactNode } from 'react';
 
-type Props = { children: ReactNode; index?: number; className?: string; style?: CSSProperties };
+type Props = { children: ReactNode; index?: number; className?: string; style?: MotionStyle };
 
 /** Card with a pointer-following accent light (React Bits "SpotlightCard" pattern) + scroll reveal. */
 export default function SpotlightCard({ children, index = 0, className = '', style }: Props) {

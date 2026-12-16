@@ -1,14 +1,14 @@
 'use client';
 
-import { motion, useReducedMotion } from 'motion/react';
-import type { CSSProperties, ReactNode } from 'react';
+import { motion, useReducedMotion, type MotionStyle } from 'motion/react';
+import type { ReactNode } from 'react';
 
 type Props = {
   children: ReactNode;
   /** Position inside its group — each step adds 0.2s of delay. */
   index?: number;
   className?: string;
-  style?: CSSProperties;
+  style?: MotionStyle;
 };
 
 export default function Reveal({ children, index = 0, className, style }: Props) {
