@@ -114,6 +114,9 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 .signup__main { display: flex; align-items: center; justify-content: center; padding: calc(var(--space-8) * 1.5) calc(var(--space-8) * 1.25); }
 .signup .input { min-height: 44px; }
 .signup .field + .field { margin-top: 0; }
+.field-note { font-size: 12px; color: var(--color-neutral-500); margin-top: var(--space-2); }
+.field-note--error { color: var(--color-accent-200); }
+.input[aria-invalid='true'] { border-color: var(--color-accent-200); }
 @media (max-width: 960px) { .signup { grid-template-columns: 1fr; } .signup__aside { display: none; } }
 
 /* ── Toggle switch (cookies) ──────────────────────────── */

@@ -203,6 +203,7 @@
     "firstName": "Prénom",
     "lastName": "Nom",
     "email": "E-mail professionnel",
+    "emailInvalid": "Adresse incomplète. Exemple : marie@entreprise.fr",
     "password": "Mot de passe",
     "passwordPh": "8 caractères minimum",
     "passwordHint": "8 caractères minimum, dont au moins un chiffre.",

@@ -203,6 +203,7 @@
     "firstName": "First name",
     "lastName": "Last name",
     "email": "Work email",
+    "emailInvalid": "This address is incomplete. Example: marie@company.com",
     "password": "Password",
     "passwordPh": "8+ characters",
     "passwordHint": "Minimum 8 characters, with at least one number.",

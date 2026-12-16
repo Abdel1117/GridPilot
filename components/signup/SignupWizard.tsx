@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from 'motion/react';
 import { useTranslations } from 'next-intl';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link } from '@/i18n/navigation';
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher';
 
@@ -17,34 +17,74 @@ const INDUSTRIES = ['offices', 'retail', 'industry', 'logistics', 'hospitality',
 const ROLES = ['admin', 'operator', 'reader'];
 const ASSETS = [['buildings', 'ph-buildings'], ['batteries', 'ph-battery-charging'], ['ev', 'ph-plug-charging']] as const;
 const SPENDS = ['lt50', '50-150', '150-500', 'gt500'];
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
+// Switching language remounts the page, so the draft lives outside the component.
+// Memory only, never browser storage: it holds a password.
+let draft = { step: 1, done: false, form: EMPTY };
+
+type ControlProps = { id: string; 'aria-describedby'?: string; 'aria-invalid'?: true };
+
+/** A single control with its label. `children` receives the props that tie the two together. */
+function Field({ label, hint, error, children }: { label: string; hint?: string; error?: string; children: (control: ControlProps) => ReactNode }) {
+  const id = useId();
+  const note = error ?? hint;
   return (
     <div className="field">
-      <label>{label}</label>
-      {children}
-      {hint ? <div style={{ fontSize: 12, color: 'var(--color-neutral-500)', marginTop: 'var(--space-2)' }}>{hint}</div> : null}
+      <label htmlFor={id}>{label}</label>
+      {children({ id, 'aria-describedby': note ? `${id}-note` : undefined, 'aria-invalid': error ? true : undefined })}
+      {note ? <div id={`${id}-note`} className={error ? 'field-note field-note--error' : 'field-note'}>{note}</div> : null}
     </div>
   );
 }
 
+/** A set of choice buttons under one label. */
+function ChoiceGroup({ label, hint, columns, children }: { label: string; hint?: string; columns: number; children: ReactNode }) {
+  const id = useId();
+  return (
+    <div className="field" role="group" aria-labelledby={id} aria-describedby={hint ? `${id}-note` : undefined}>
+      <span id={id} className="field-label">{label}</span>
+      {hint ? <div id={`${id}-note`} className="field-note" style={{ margin: '0 0 var(--space-3)' }}>{hint}</div> : null}
+      <div style={{ display: 'grid', gridTemplateColumns: `repeat(${columns}, minmax(0,1fr))`, gap: 'var(--space-3)' }}>{children}</div>
+    </div>
+  );
+}
+
+/** Takes the focus when the step changes, so keyboard and screen-reader users follow along. */
+function StepTitle({ focus, children }: { focus: boolean; children: ReactNode }) {
+  const ref = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (focus) ref.current?.focus();
+  }, [focus]);
+  return <h1 ref={ref} tabIndex={-1} style={{ fontSize: 32, margin: 'var(--space-3) 0', outline: 'none' }}>{children}</h1>;
+}
+
 export default function SignupWizard() {
   const t = useTranslations('signup');
-  const [step, setStep] = useState(1);
-  const [done, setDone] = useState(false);
-  const [f, setF] = useState<Form>(EMPTY);
+  const [step, setStep] = useState(draft.step);
+  const [done, setDone] = useState(draft.done);
+  const [f, setF] = useState<Form>(draft.form);
+  const [moved, setMoved] = useState(false);
+  const [emailLeft, setEmailLeft] = useState(false);
   const set = <K extends keyof Form>(k: K, v: Form[K]) => setF((p) => ({ ...p, [k]: v }));
 
+  useEffect(() => {
+    draft = { step, done, form: done ? { ...EMPTY, firstName: f.firstName } : f };
+  }, [step, done, f]);
+
+  const emailOk = EMAIL.test(f.email.trim());
   const canNext =
-    step === 1 ? !!f.firstName && f.email.includes('@') && f.password.length >= 8 && /\d/.test(f.password)
-    : step === 2 ? !!f.orgName && !!f.size && !!f.role
-    : step === 3 ? !!f.siteName && f.assets.length > 0
+    step === 1 ? !!f.firstName.trim() && emailOk && f.password.length >= 8 && /\d/.test(f.password)
+    : step === 2 ? !!f.orgName.trim() && !!f.size && !!f.role
+    : step === 3 ? !!f.siteName.trim() && f.assets.length > 0
     : f.terms;
 
-  const next = () => {
+  const goTo = (n: number) => { setMoved(true); setStep(n); };
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
     if (!canNext) return;
     // TODO: POST to your API (Lot 1: auth, organisations, roles) on the final step.
-    if (step === 4) setDone(true); else setStep((s) => s + 1);
+    if (step === 4) setDone(true); else goTo(step + 1);
   };
 
   const steps = t.raw('steps') as { title: string; subtitle: string }[];
@@ -94,69 +134,70 @@ export default function SignupWizard() {
       <main className="signup__main">
         <div style={{ width: '100%', maxWidth: 520 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 'var(--space-4)' }}>
-            <span className="card-kicker">{t('stepOf', { n: step })}</span>
+            <span className="card-kicker">{done ? null : t('stepOf', { n: step })}</span>
             <LanguageSwitcher />
           </div>
 
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={done ? 'done' : step}
-              initial={{ opacity: 0, x: 16 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -16 }}
-              transition={{ duration: 0.25, ease: 'easeOut' }}
-            >
-              {done ? (
-                <div className="card elev-md" style={{ marginTop: 'var(--space-6)', padding: 'calc(var(--space-8) * 1.25)', alignItems: 'center', textAlign: 'center', gap: 'var(--space-4)', position: 'relative', overflow: 'hidden' }}>
-                  <div className="glow" aria-hidden style={{ background: 'radial-gradient(80% 60% at 50% 0%, var(--color-accent-900) 0%, transparent 70%)' }} />
-                  <div style={{ position: 'relative', width: 60, height: 60, borderRadius: '50%', background: 'var(--color-accent-900)', border: '1px solid var(--color-accent-600)', color: 'var(--color-accent-200)', fontSize: 26, display: 'flex', alignItems: 'center', justifyContent: 'center' }}><i className="ph ph-check" /></div>
-                  <h2 style={{ position: 'relative', fontSize: 24, margin: 0 }}>{t('doneTitle', { name: f.firstName || t('doneFallbackName') })}</h2>
-                  <p style={{ position: 'relative', fontSize: 14, color: 'var(--color-neutral-400)', margin: 0, lineHeight: 1.6, maxWidth: '40ch' }}>{t('doneBody')}</p>
-                </div>
-              ) : (
-                <>
-                  <h1 style={{ fontSize: 32, margin: 'var(--space-3) 0' }}>{t(`s${step}Title`)}</h1>
-                  <p style={{ fontSize: 15, color: 'var(--color-neutral-400)', margin: '0 0 calc(var(--space-8) * 1.25)', lineHeight: 1.6 }}>{t(`s${step}Desc`)}</p>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-6)' }}>
-                    {step === 1 && (
-                      <>
-                        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) minmax(0,1fr)', gap: 'var(--space-4)' }}>
-                          <Field label={t('firstName')}><input className="input" autoComplete="given-name" placeholder="Marie" value={f.firstName} onChange={(e) => set('firstName', e.target.value)} /></Field>
-                          <Field label={t('lastName')}><input className="input" autoComplete="family-name" placeholder="Dupont" value={f.lastName} onChange={(e) => set('lastName', e.target.value)} /></Field>
-                        </div>
-                        <Field label={t('email')}><input className="input" type="email" autoComplete="email" placeholder="marie@company.com" value={f.email} onChange={(e) => set('email', e.target.value)} /></Field>
-                        <Field label={t('password')} hint={t('passwordHint')}><input className="input" type="password" autoComplete="new-password" placeholder={t('passwordPh')} value={f.password} onChange={(e) => set('password', e.target.value)} /></Field>
-                      </>
-                    )}
-                    {step === 2 && (
-                      <>
-                        <Field label={t('orgName')}><input className="input" autoComplete="organization" placeholder="Acme Industries" value={f.orgName} onChange={(e) => set('orgName', e.target.value)} /></Field>
-                        <Field label={t('size')}>
-                          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0,1fr))', gap: 'var(--space-3)' }}>
-                            {SIZES.map((s) => <button key={s} type="button" className="choice" aria-pressed={f.size === s} onClick={() => set('size', s)}>{s}</button>)}
+          <form onSubmit={submit} noValidate>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={done ? 'done' : step}
+                initial={{ opacity: 0, x: 16 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -16 }}
+                transition={{ duration: 0.25, ease: 'easeOut' }}
+              >
+                {done ? (
+                  <div className="card elev-md" style={{ marginTop: 'var(--space-6)', padding: 'calc(var(--space-8) * 1.25)', alignItems: 'center', textAlign: 'center', gap: 'var(--space-4)', position: 'relative', overflow: 'hidden' }}>
+                    <div className="glow" aria-hidden style={{ background: 'radial-gradient(80% 60% at 50% 0%, var(--color-accent-900) 0%, transparent 70%)' }} />
+                    <div style={{ position: 'relative', width: 60, height: 60, borderRadius: '50%', background: 'var(--color-accent-900)', border: '1px solid var(--color-accent-600)', color: 'var(--color-accent-200)', fontSize: 26, display: 'flex', alignItems: 'center', justifyContent: 'center' }}><i className="ph ph-check" /></div>
+                    <h2 style={{ position: 'relative', fontSize: 24, margin: 0 }}>{t('doneTitle', { name: f.firstName || t('doneFallbackName') })}</h2>
+                    <p style={{ position: 'relative', fontSize: 14, color: 'var(--color-neutral-400)', margin: 0, lineHeight: 1.6, maxWidth: '40ch' }}>{t('doneBody')}</p>
+                  </div>
+                ) : (
+                  <>
+                    <StepTitle focus={moved}>{t(`s${step}Title`)}</StepTitle>
+                    <p style={{ fontSize: 15, color: 'var(--color-neutral-400)', margin: '0 0 calc(var(--space-8) * 1.25)', lineHeight: 1.6 }}>{t(`s${step}Desc`)}</p>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-6)' }}>
+                      {step === 1 && (
+                        <>
+                          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) minmax(0,1fr)', gap: 'var(--space-4)' }}>
+                            <Field label={t('firstName')}>{(c) => <input {...c} className="input" autoComplete="given-name" placeholder="Marie" value={f.firstName} onChange={(e) => set('firstName', e.target.value)} />}</Field>
+                            <Field label={t('lastName')}>{(c) => <input {...c} className="input" autoComplete="family-name" placeholder="Dupont" value={f.lastName} onChange={(e) => set('lastName', e.target.value)} />}</Field>
                           </div>
-                        </Field>
-                        <Field label={t('industry')}>
-                          <select className="input" value={f.industry} onChange={(e) => set('industry', e.target.value)}>
-                            <option value="">{t('industryPh')}</option>
-                            {INDUSTRIES.map((k) => <option key={k} value={k}>{t(`industries.${k}`)}</option>)}
-                          </select>
-                        </Field>
-                        <Field label={t('role')}>
-                          <select className="input" value={f.role} onChange={(e) => set('role', e.target.value)}>
-                            <option value="">{t('rolePh')}</option>
-                            {ROLES.map((k) => <option key={k} value={k}>{t(`roles.${k}`)}</option>)}
-                          </select>
-                        </Field>
-                      </>
-                    )}
-                    {step === 3 && (
-                      <>
-                        <Field label={t('siteName')}><input className="input" placeholder={t('sitePh')} value={f.siteName} onChange={(e) => set('siteName', e.target.value)} /></Field>
-                        <Field label={t('address')}><input className="input" autoComplete="street-address" placeholder="12 rue de la République, 69002 Lyon" value={f.siteAddress} onChange={(e) => set('siteAddress', e.target.value)} /></Field>
-                        <Field label={t('manage')}>
-                          <div style={{ fontSize: 12, color: 'var(--color-neutral-500)', marginBottom: 'var(--space-3)' }}>{t('manageHint')}</div>
-                          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0,1fr))', gap: 'var(--space-3)' }}>
+                          <Field label={t('email')} error={emailLeft && f.email && !emailOk ? t('emailInvalid') : undefined}>{(c) => <input {...c} className="input" type="email" autoComplete="email" placeholder="marie@company.com" value={f.email} onChange={(e) => set('email', e.target.value)} onBlur={() => setEmailLeft(true)} />}</Field>
+                          <Field label={t('password')} hint={t('passwordHint')}>{(c) => <input {...c} className="input" type="password" autoComplete="new-password" placeholder={t('passwordPh')} value={f.password} onChange={(e) => set('password', e.target.value)} />}</Field>
+                        </>
+                      )}
+                      {step === 2 && (
+                        <>
+                          <Field label={t('orgName')}>{(c) => <input {...c} className="input" autoComplete="organization" placeholder="Acme Industries" value={f.orgName} onChange={(e) => set('orgName', e.target.value)} />}</Field>
+                          <ChoiceGroup label={t('size')} columns={4}>
+                            {SIZES.map((s) => <button key={s} type="button" className="choice" aria-pressed={f.size === s} onClick={() => set('size', s)}>{s}</button>)}
+                          </ChoiceGroup>
+                          <Field label={t('industry')}>
+                            {(c) => (
+                              <select {...c} className="input" value={f.industry} onChange={(e) => set('industry', e.target.value)}>
+                                <option value="">{t('industryPh')}</option>
+                                {INDUSTRIES.map((k) => <option key={k} value={k}>{t(`industries.${k}`)}</option>)}
+                              </select>
+                            )}
+                          </Field>
+                          <Field label={t('role')}>
+                            {(c) => (
+                              <select {...c} className="input" value={f.role} onChange={(e) => set('role', e.target.value)}>
+                                <option value="">{t('rolePh')}</option>
+                                {ROLES.map((k) => <option key={k} value={k}>{t(`roles.${k}`)}</option>)}
+                              </select>
+                            )}
+                          </Field>
+                        </>
+                      )}
+                      {step === 3 && (
+                        <>
+                          <Field label={t('siteName')}>{(c) => <input {...c} className="input" placeholder={t('sitePh')} value={f.siteName} onChange={(e) => set('siteName', e.target.value)} />}</Field>
+                          <Field label={t('address')}>{(c) => <input {...c} className="input" autoComplete="street-address" placeholder="12 rue de la République, 69002 Lyon" value={f.siteAddress} onChange={(e) => set('siteAddress', e.target.value)} />}</Field>
+                          <ChoiceGroup label={t('manage')} hint={t('manageHint')} columns={3}>
                             {ASSETS.map(([k, icon]) => {
                               const on = f.assets.includes(k);
                               return (
@@ -169,53 +210,55 @@ export default function SignupWizard() {
                                 </button>
                               );
                             })}
-                          </div>
-                        </Field>
-                        <Field label={t('spend')} hint={t('spendHint')}>
-                          <select className="input" value={f.spend} onChange={(e) => set('spend', e.target.value)}>
-                            <option value="">{t('spendPh')}</option>
-                            {SPENDS.map((k) => <option key={k} value={k}>{t(`spends.${k}`)}</option>)}
-                          </select>
-                        </Field>
-                      </>
-                    )}
-                    {step === 4 && (
-                      <>
-                        {[
-                          [t('reviewAccount'), [f.firstName, f.lastName].filter(Boolean).join(' '), f.email],
-                          [t('reviewOrg'), f.orgName, [f.size && t('employees', { size: f.size }), f.role && t(`roleShort.${f.role}`)].filter(Boolean).join(' · ')],
-                          [t('reviewSite'), f.siteName, [f.siteAddress, f.assets.map(assetLabel).join(', ')].filter(Boolean).join(' · ')],
-                        ].map(([kicker, title, detail]) => (
-                          <div key={kicker} className="card elev-sm" style={{ padding: 'var(--space-6)', gap: 'var(--space-1)' }}>
-                            <span className="card-kicker">{kicker}</span>
-                            <span className="card-title" style={{ fontSize: 15, marginTop: 'var(--space-2)' }}>{title || '—'}</span>
-                            <span style={{ fontSize: 13, color: 'var(--color-neutral-400)' }}>{detail || '—'}</span>
-                          </div>
-                        ))}
-                        <label style={{ display: 'flex', gap: 'var(--space-3)', alignItems: 'flex-start', fontSize: 13, color: 'var(--color-neutral-400)', lineHeight: 1.5, cursor: 'pointer' }}>
-                          <input type="checkbox" checked={f.terms} onChange={(e) => set('terms', e.target.checked)} style={{ marginTop: 3, accentColor: 'var(--color-accent)', width: 16, height: 16 }} />
-                          <span>{t.rich('terms', { terms: (c) => <a href="#">{c}</a>, privacy: (c) => <a href="#">{c}</a> })}</span>
-                        </label>
-                      </>
-                    )}
-                  </div>
-                </>
-              )}
-            </motion.div>
-          </AnimatePresence>
+                          </ChoiceGroup>
+                          <Field label={t('spend')} hint={t('spendHint')}>
+                            {(c) => (
+                              <select {...c} className="input" value={f.spend} onChange={(e) => set('spend', e.target.value)}>
+                                <option value="">{t('spendPh')}</option>
+                                {SPENDS.map((k) => <option key={k} value={k}>{t(`spends.${k}`)}</option>)}
+                              </select>
+                            )}
+                          </Field>
+                        </>
+                      )}
+                      {step === 4 && (
+                        <>
+                          {[
+                            [t('reviewAccount'), [f.firstName, f.lastName].filter(Boolean).join(' '), f.email],
+                            [t('reviewOrg'), f.orgName, [f.size && t('employees', { size: f.size }), f.role && t(`roleShort.${f.role}`)].filter(Boolean).join(' · ')],
+                            [t('reviewSite'), f.siteName, [f.siteAddress, f.assets.map(assetLabel).join(', ')].filter(Boolean).join(' · ')],
+                          ].map(([kicker, title, detail]) => (
+                            <div key={kicker} className="card elev-sm" style={{ padding: 'var(--space-6)', gap: 'var(--space-1)' }}>
+                              <span className="card-kicker">{kicker}</span>
+                              <span className="card-title" style={{ fontSize: 15, marginTop: 'var(--space-2)' }}>{title || '—'}</span>
+                              <span style={{ fontSize: 13, color: 'var(--color-neutral-400)' }}>{detail || '—'}</span>
+                            </div>
+                          ))}
+                          <label style={{ display: 'flex', gap: 'var(--space-3)', alignItems: 'flex-start', fontSize: 13, color: 'var(--color-neutral-400)', lineHeight: 1.5, cursor: 'pointer' }}>
+                            <input type="checkbox" checked={f.terms} onChange={(e) => set('terms', e.target.checked)} style={{ marginTop: 3, accentColor: 'var(--color-accent)', width: 16, height: 16 }} />
+                            <span>{t.rich('terms', { terms: (c) => <a href="#">{c}</a>, privacy: (c) => <a href="#">{c}</a> })}</span>
+                          </label>
+                        </>
+                      )}
+                    </div>
+                  </>
+                )}
+              </motion.div>
+            </AnimatePresence>
 
-          {!done && (
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 'var(--space-4)', marginTop: 'calc(var(--space-8) * 1.25)' }}>
-              {step > 1 ? (
-                <button type="button" className="btn btn-ghost" style={{ whiteSpace: 'nowrap' }} onClick={() => setStep((s) => Math.max(1, s - 1))}>{t('back')}</button>
-              ) : (
-                <span style={{ fontSize: 13, color: 'var(--color-neutral-500)' }}>{t('haveAccount')} <a href="#">{t('signIn')}</a></span>
-              )}
-              <button type="button" className="btn btn-primary btn-lg" onClick={next} disabled={!canNext} style={{ flex: 'none' }}>
-                {step === 4 ? t('create') : t('next')}
-              </button>
-            </div>
-          )}
+            {!done && (
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 'var(--space-4)', marginTop: 'calc(var(--space-8) * 1.25)' }}>
+                {step > 1 ? (
+                  <button type="button" className="btn btn-ghost" style={{ whiteSpace: 'nowrap' }} onClick={() => goTo(step - 1)}>{t('back')}</button>
+                ) : (
+                  <span style={{ fontSize: 13, color: 'var(--color-neutral-500)' }}>{t('haveAccount')} <a href="#">{t('signIn')}</a></span>
+                )}
+                <button type="submit" className="btn btn-primary btn-lg" disabled={!canNext} style={{ flex: 'none' }}>
+                  {step === 4 ? t('create') : t('next')}
+                </button>
+              </div>
+            )}
+          </form>
         </div>
       </main>
     </div>
