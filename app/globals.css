@@ -5,6 +5,8 @@ html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-body); overflow-x: hidden; }
 a { color: var(--color-accent-300); text-decoration: none; }
 a:hover { color: var(--color-accent-200); }
+.link-button { font: inherit; padding: 0; border: 0; background: none; color: var(--color-accent-300); cursor: pointer; }
+.link-button:hover { color: var(--color-accent-200); }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 
 @keyframes gp-trace { to { stroke-dashoffset: -1200; } }

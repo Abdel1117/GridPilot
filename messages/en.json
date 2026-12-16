@@ -183,7 +183,7 @@
     "primary": "Create my workspace",
     "secondary": "Talk to us"
   },
-  "footer": { "privacy": "Privacy", "terms": "Terms", "contact": "Contact" },
+  "footer": { "privacy": "Privacy", "terms": "Terms", "cookies": "Cookie settings", "contact": "Contact" },
   "signup": {
     "stepOf": "Step {n} of 4",
     "steps": [

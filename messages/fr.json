@@ -183,7 +183,7 @@
     "primary": "Créer mon espace",
     "secondary": "Nous contacter"
   },
-  "footer": { "privacy": "Confidentialité", "terms": "Conditions", "contact": "Contact" },
+  "footer": { "privacy": "Confidentialité", "terms": "Conditions", "cookies": "Gérer les cookies", "contact": "Contact" },
   "signup": {
     "stepOf": "Étape {n} sur 4",
     "steps": [

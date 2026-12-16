@@ -2,29 +2,45 @@
 
 import { AnimatePresence, motion } from 'motion/react';
 import { useTranslations } from 'next-intl';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { CONSENT_OPEN_EVENT, readConsent, saveConsent, type Consent } from '@/lib/consent';
 
-type Prefs = { essential: true; analytics: boolean; marketing: boolean };
-const KEY = 'gp-cookie-consent';
+const NONE: Consent = { essential: true, analytics: false, marketing: false };
+const ALL: Consent = { essential: true, analytics: true, marketing: true };
 const CATS = ['essential', 'analytics', 'marketing'] as const;
 
-/** Consent is stored in localStorage under `gp-cookie-consent`. Hook your tag manager on the `gp:consent` event. */
+/** Asks for consent on the first visit, once the choice has expired, or when the footer link is used. See `lib/consent.ts`. */
 export default function CookieBanner() {
   const t = useTranslations('cookies');
   const [ready, setReady] = useState(false);
   const [decided, setDecided] = useState(true);
   const [view, setView] = useState<'simple' | 'prefs'>('simple');
-  const [prefs, setPrefs] = useState<Prefs>({ essential: true, analytics: false, marketing: false });
+  const [prefs, setPrefs] = useState<Consent>(NONE);
   const [toast, setToast] = useState('');
+  const dialog = useRef<HTMLDivElement>(null);
+  const [reopened, setReopened] = useState(0);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(KEY);
-      if (saved) setPrefs(JSON.parse(saved));
-      setDecided(!!saved);
-    } catch { setDecided(false); }
+    const saved = readConsent();
+    if (saved) setPrefs(saved);
+    setDecided(!!saved);
     setReady(true);
+
+    const reopen = () => {
+      setPrefs(readConsent() ?? NONE);
+      setView('prefs');
+      setDecided(false);
+      setToast('');
+      setReopened((n) => n + 1);
+    };
+    window.addEventListener(CONSENT_OPEN_EVENT, reopen);
+    return () => window.removeEventListener(CONSENT_OPEN_EVENT, reopen);
   }, []);
+
+  // The panel sits at the end of the page: bring keyboard users to it when they asked for it.
+  useEffect(() => {
+    if (reopened) dialog.current?.focus();
+  }, [reopened]);
 
   useEffect(() => {
     if (!toast) return;
@@ -32,15 +48,12 @@ export default function CookieBanner() {
     return () => clearTimeout(id);
   }, [toast]);
 
-  const decide = (p: Prefs, msg: string) => {
+  const decide = (p: Consent, msg: string) => {
     setPrefs(p);
     setDecided(true);
     setToast(msg);
-    try { localStorage.setItem(KEY, JSON.stringify(p)); } catch {}
-    window.dispatchEvent(new CustomEvent('gp:consent', { detail: p }));
+    saveConsent(p);
   };
-  const all: Prefs = { essential: true, analytics: true, marketing: true };
-  const none: Prefs = { essential: true, analytics: false, marketing: false };
 
   if (!ready) return null;
 
@@ -56,7 +69,7 @@ export default function CookieBanner() {
             transition={{ type: 'spring', stiffness: 305, damping: 33 }}
             style={{ position: 'fixed', left: 0, right: 0, bottom: 0, display: 'flex', justifyContent: 'center', padding: 'var(--space-6)', zIndex: 100 }}
           >
-            <div role="dialog" aria-live="polite" aria-label={t('title')} className="card elev-lg" style={{ width: '100%', maxWidth: 960, padding: 0, gap: 0, border: '1px solid var(--color-neutral-800)', borderRadius: 'var(--radius-lg)', overflow: 'hidden', position: 'relative' }}>
+            <div ref={dialog} tabIndex={-1} role="dialog" aria-live="polite" aria-label={t('title')} className="card elev-lg" style={{ width: '100%', maxWidth: 960, padding: 0, gap: 0, border: '1px solid var(--color-neutral-800)', borderRadius: 'var(--radius-lg)', overflow: 'hidden', position: 'relative' }}>
               <div style={{ height: 1, background: 'var(--color-accent)' }} />
               <div className="glow" aria-hidden style={{ background: 'radial-gradient(60% 120% at 0% 0%, var(--color-accent-900) 0%, transparent 60%)', opacity: 0.7 }} />
               <div style={{ position: 'relative', padding: 'var(--space-8)' }}>
@@ -71,8 +84,8 @@ export default function CookieBanner() {
                     </div>
                     <div className="row" style={{ gap: 'var(--space-3)' }}>
                       <button type="button" className="btn btn-ghost" onClick={() => setView('prefs')}>{t('customize')}</button>
-                      <button type="button" className="btn btn-secondary" style={{ whiteSpace: 'nowrap' }} onClick={() => decide(none, t('toastEssential'))}>{t('refuseAll')}</button>
-                      <button type="button" className="btn btn-primary" style={{ whiteSpace: 'nowrap' }} onClick={() => decide(all, t('toastAll'))}>{t('acceptAll')}</button>
+                      <button type="button" className="btn btn-secondary" style={{ whiteSpace: 'nowrap' }} onClick={() => decide(NONE, t('toastEssential'))}>{t('refuseAll')}</button>
+                      <button type="button" className="btn btn-primary" style={{ whiteSpace: 'nowrap' }} onClick={() => decide(ALL, t('toastAll'))}>{t('acceptAll')}</button>
                     </div>
                   </div>
                 ) : (
@@ -104,7 +117,7 @@ export default function CookieBanner() {
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 'var(--space-3)', flexWrap: 'wrap' }}>
                       <button type="button" className="btn btn-ghost" onClick={() => setView('simple')}>{t('back')}</button>
                       <div className="row" style={{ gap: 'var(--space-3)' }}>
-                        <button type="button" className="btn btn-secondary" style={{ whiteSpace: 'nowrap' }} onClick={() => decide(none, t('toastEssential'))}>{t('refuseAll')}</button>
+                        <button type="button" className="btn btn-secondary" style={{ whiteSpace: 'nowrap' }} onClick={() => decide(NONE, t('toastEssential'))}>{t('refuseAll')}</button>
                         <button type="button" className="btn btn-primary" style={{ whiteSpace: 'nowrap' }} onClick={() => decide(prefs, t('toastSaved'))}>{t('save')}</button>
                       </div>
                     </div>
@@ -129,7 +142,7 @@ export default function CookieBanner() {
           >
             <span style={{ width: 22, height: 22, borderRadius: '50%', background: 'var(--color-accent)', color: 'var(--color-bg)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 12 }}><i className="ph ph-check" /></span>
             <span>{toast}</span>
-            <button type="button" onClick={() => { setDecided(false); setView('prefs'); setToast(''); }} style={{ font: 'inherit', fontSize: 13, background: 'transparent', color: 'var(--color-accent-300)', border: 0, cursor: 'pointer', textDecoration: 'underline' }}>{t('reopen')}</button>
+            <button type="button" onClick={() => window.dispatchEvent(new Event(CONSENT_OPEN_EVENT))} style={{ font: 'inherit', fontSize: 13, background: 'transparent', color: 'var(--color-accent-300)', border: 0, cursor: 'pointer', textDecoration: 'underline' }}>{t('reopen')}</button>
           </motion.div>
         )}
       </AnimatePresence>
